@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+.DS_Store
+*.local
+.env
+.env.local
+.vite
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
+
+# Generated from src/api-spec/ at outer-app dev/build start. See vite.config.ts.
+template/app/api-types.ts
+template/app/api-client.ts
+template/server/

@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom inverted "stone" palette — names match Tailwind's,
+     but values are tuned for the dark theme used here. */
+  --color-stone-50: #1a1917;
+  --color-stone-100: #262422;
+  --color-stone-200: #3f3c3a;
+  --color-stone-400: #9e9a96;
+  --color-stone-600: #c9c6c3;
+  --color-stone-800: #e0dedd;
+  --color-stone-950: #f2f0ef;
+
+  /* Semantic aliases — usable as bg-bg, text-text, border-border, etc. */
+  --color-bg: var(--color-stone-50);
+  --color-surface: var(--color-stone-100);
+  --color-surface-strong: var(--color-stone-950);
+  --color-border: var(--color-stone-200);
+  --color-text: var(--color-stone-950);
+  --color-text-dim: var(--color-stone-600);
+  --color-text-muted: var(--color-stone-400);
+  --color-inverse: var(--color-stone-50);
+
+  --font-sans: Geist, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
+
+  --animate-grain: grain 8s steps(10) infinite;
+  --animate-wc-spin: wc-spin 0.9s linear infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+@keyframes wc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+}
+
+/* ---------- decorative overlays (Tailwind can't easily express these) ---------- */
+
+@layer components {
+  .grain-overlay::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    animation: var(--animate-grain);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay::before { animation: none; }
+}
