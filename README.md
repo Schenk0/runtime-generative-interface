@@ -1,4 +1,4 @@
-# Future of SaaS Interface
+# Runtime Generative Interface
 
 > An experiment in **agent-defined frontends**: the user opens a SaaS dashboard, then chats with an AI agent that rewrites the UI live by editing source files inside an in-browser sandbox.
 
@@ -24,7 +24,7 @@ This repo is a proof-of-concept, not a product. It is intentionally small, hacka
 
 ```bash
 git clone <this-repo>
-cd future-of-saas
+cd runtime-generative-interface
 pnpm install
 pnpm run dev
 ```
@@ -75,7 +75,7 @@ See [`template/server/index.mjs`](./template/server/index.mjs) for shapes.
 ## Repo layout
 
 ```
-future-of-saas/
+runtime-generative-interface/
 ├── src/                  # Outer host app (Vite + React)
 │   ├── components/       # Chat panel, settings, WebContainer frame
 │   ├── hooks/            # WebContainer + API key state

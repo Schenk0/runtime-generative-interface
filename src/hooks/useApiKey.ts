@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const KEY_STORAGE = 'fos:gemini:v1';
-const MODEL_STORAGE = 'fos:model:v1';
+const KEY_STORAGE = 'rgi:gemini:v1';
+const MODEL_STORAGE = 'rgi:model:v1';
 export const AVAILABLE_MODELS = ['gemini-3-flash-preview', 'gemini-3.1-pro-preview'] as const;
 export const DEFAULT_MODEL = 'gemini-3.1-pro-preview';
 const LEGACY_MODEL_ALIASES: Record<string, (typeof AVAILABLE_MODELS)[number]> = {

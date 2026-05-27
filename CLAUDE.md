@@ -31,7 +31,7 @@ The agent's view of the WebContainer fs is `app/` only. It cannot list, read, or
 - **The agent's tool calls must write through the WebContainer's `fs` API**, not the host's filesystem. See `src/agent/tools.ts`.
 - **The Gemini API key is user-supplied** and lives in `localStorage`. Never log it. Never send it anywhere except `generativelanguage.googleapis.com`.
 - **Template files are bundled at build time** via `import.meta.glob('../../template/**/*', { query: '?raw', eager: true })` so they ship with the host app. Editing files under `template/` after `npm run dev` requires restarting the dev server.
-- **The api-spec → template projection runs at outer-app dev/build start** (Vite plugin `fos-api-spec-codegen` in `vite.config.ts`). Editing `src/api-spec/**` triggers a regen via the dev server's file watcher, but the *template glob above* still bundles at build time, so a full dev-server restart is needed for the new contract to reach the WebContainer mount.
+- **The api-spec → template projection runs at outer-app dev/build start** (Vite plugin `rgi-api-spec-codegen` in `vite.config.ts`). Editing `src/api-spec/**` triggers a regen via the dev server's file watcher, but the *template glob above* still bundles at build time, so a full dev-server restart is needed for the new contract to reach the WebContainer mount.
 - **Generated files are gitignored** — `template/app/api-client.ts`, `template/app/api-types.ts`, and `template/server/` are produced fresh every time. Don't edit them directly; edit the source under `src/api-spec/`.
 
 ## What's implemented vs stubbed

@@ -13,7 +13,7 @@ import type { FileSystemTree } from '@webcontainer/api';
  * everything (e.g., if the snapshot format ever changes).
  */
 
-const DB_NAME = 'fos-wc-cache';
+const DB_NAME = 'rgi-wc-cache';
 const STORE = 'snapshots';
 const VERSION = 1;
 // Bump when the contents we cache change shape (e.g., a snapshot taken under

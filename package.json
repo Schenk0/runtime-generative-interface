@@ -1,8 +1,8 @@
 {
-  "name": "future-of-saas",
+  "name": "runtime-generative-interface",
   "private": true,
   "version": "0.1.0",
-  "description": "Agent-defined SaaS frontends — a research demonstrator.",
+  "description": "Runtime generative interface — agent-defined frontends in the browser.",
   "type": "module",
   "scripts": {
     "dev": "vite",

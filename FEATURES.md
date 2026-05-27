@@ -43,14 +43,14 @@ The outer app boots a WebContainer at load time, mounts the template files, runs
 
 - ✅ `vite.config.ts` sets COOP/COEP headers (required by WebContainer).
 - ✅ `src/template/loader.ts` bundles the template tree at build time via `import.meta.glob`.
-- ✅ `src/hooks/useWebContainer.ts` — boot/mount/install/dev pipeline with stage-based status, log buffer, error capture, and a `retry()` action. Boot is a global singleton on `globalThis.__fosWc__` (NOT module-level: Vite HMR re-evaluates this module after unrelated edits, which would reset module-level state and trigger WebContainer's "Only a single instance can be booted" error since the underlying WC stays alive).
+- ✅ `src/hooks/useWebContainer.ts` — boot/mount/install/dev pipeline with stage-based status, log buffer, error capture, and a `retry()` action. Boot is a global singleton on `globalThis.__rgiWc__` (NOT module-level: Vite HMR re-evaluates this module after unrelated edits, which would reset module-level state and trigger WebContainer's "Only a single instance can be booted" error since the underlying WC stays alive).
 - ✅ `src/components/WebContainerFrame.tsx` — overlay with stage progress dots, current-stage label + detail line, collapsible logs, error card with **Retry** and **Clear cache & retry** buttons. Iframe renders only when `status === 'ready'`.
 - ✅ Hot-restart: `restartDevServer()` exported from the hook kills the tracked dev process and respawns it. The agent's `restart_dev` tool calls into it. Note: post-restart logs are no longer piped to the host status panel — acceptable since the visual result is the iframe.
 - ⬜ **Return-visit boot speed (deferred — three approaches tried)** — `src/template/cache.ts` exists with IndexedDB snapshot helpers but is no longer wired in. We tried: (1) restore + skip install entirely, (2) restore + `npm install --offline`, (3) restore + `npm rebuild`. All three failed with `jsh: command not found: concurrently` once the dev script ran. `wc.export('node_modules', { format: 'json' })` roundtrips file contents and symlink targets but doesn't preserve executable bits — and once binstubs in `node_modules/.bin/` come back unrunnable, neither offline-install nor rebuild reliably re-materializes them in a way `jsh` can execute. Every visit now runs a fresh `npm install --include=dev` (~30s). To re-enable, the most promising path is `@webcontainer/snapshot` (the binary snapshot format used internally by StackBlitz, which preserves more metadata than the JSON tree); failing that, accept the 30s cost and don't re-pursue. `clearSnapshots` is still wired into the **Clear cache & retry** button so any orphan IDB data can be cleaned up.
 - ⬜ **First-visit boot speed (deferred)** — pre-bundling `node_modules` into the host artifact is impractical (~200 MB). Future paths: (a) ship a tarball as a static asset, fetch on first load, extract via a Web Worker; (b) accept the 30s cold start. (b) is the current posture.
 
 **Implementation notes:**
-- Only one WebContainer per page. The boot promise lives on `globalThis.__fosWc__.bootPromise` so it survives Vite HMR. A failed `boot()` cannot be recovered without a page refresh — the UI tells the user to refresh.
+- Only one WebContainer per page. The boot promise lives on `globalThis.__rgiWc__.bootPromise` so it survives Vite HMR. A failed `boot()` cannot be recovered without a page refresh — the UI tells the user to refresh.
 - The `server-ready` listener is registered once per attempt and gated by a closure-scoped `cancelled` flag. Stale listeners from earlier attempts are inert.
 - **Log cleaning is stateful per attempt** (closure-scoped). It honors `\r` (cursor return — wipes the in-progress line) and `\b` (backspace) so npm spinner frames overwrite themselves instead of accumulating as a long ribbon of `|/-\` characters. ANSI CSI/OSC sequences are stripped. Only complete `\n`-terminated lines are flushed to the displayed log.
 - **Dev process exit is observed.** If `npm run dev` exits before `server-ready` fires, the hook surfaces the failure as an `error` state so the user can reach the **Retry** / **Clear cache & retry** buttons instead of getting stuck on `'starting'`.
@@ -109,7 +109,7 @@ The agentic loop that turns a user message into a series of file edits.
 Users bring their own Gemini key. We never proxy it.
 
 - ⬜ Settings dialog (`src/components/SettingsDialog.tsx`) — input field, link to AI Studio for getting a key, model picker (default `gemini-3.1-pro-preview`, with `gemini-3-flash-preview` option), test-connection button.
-- ⬜ `src/hooks/useApiKey.ts` — reads/writes `localStorage` under a versioned key (`fos:gemini:v1`). React hook returns `{ apiKey, setApiKey, model, setModel }`.
+- ⬜ `src/hooks/useApiKey.ts` — reads/writes `localStorage` under a versioned key (`rgi:gemini:v1`). React hook returns `{ apiKey, setApiKey, model, setModel }`.
 - ⬜ When no key is set, chat input is disabled and shows a link to Settings.
 - ⬜ Validate key on save by making a 1-token throwaway call.
 

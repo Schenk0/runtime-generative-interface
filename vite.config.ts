@@ -23,7 +23,7 @@ const crossOriginIsolationHeaders = {
 function apiSpecCodegen(): Plugin {
   const root = resolve(__dirname);
   return {
-    name: 'fos-api-spec-codegen',
+    name: 'rgi-api-spec-codegen',
     // `buildStart` fires for `vite build` and for the dev server's first
     // module request — the latter is too late, since the request itself
     // tries to resolve template/app/api-client.ts. We also generate eagerly

@@ -85,9 +85,9 @@ interface WcGlobal {
 }
 declare global {
   // eslint-disable-next-line no-var
-  var __fosWc__: WcGlobal | undefined;
+  var __rgiWc__: WcGlobal | undefined;
 }
-const wcGlobal: WcGlobal = (globalThis.__fosWc__ ??= {
+const wcGlobal: WcGlobal = (globalThis.__rgiWc__ ??= {
   bootPromise: null,
   instance: null,
   devProcess: null,
